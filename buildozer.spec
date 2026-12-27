@@ -5,7 +5,7 @@ package.domain = org.example
 source.dir = .
 source.include_exts = py,png,jpg,kv,atlas
 version = 0.1
-icon.filename = %(source.dir)s/myphoto.png
+icon.filename = %(source.dir)s/unnamed.png
 requirements = hostpython3==3.11.5,python3==3.11.5,kivy==2.3.0
 orientation = portrait
 fullscreen = 0
