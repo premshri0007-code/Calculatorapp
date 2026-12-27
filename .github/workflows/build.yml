@@ -30,10 +30,17 @@ jobs:
             case "$d" in *rc*) continue;; esac
             ln -sfn "$d" "$SDK/build-tools/$(basename $d)"
           done
-          ls -l $SDK/build-tools
 
       - name: Build APK
-        run: buildozer -v android debug
+        run: |
+          set -o pipefail
+          buildozer -v android debug 2>&1 | tee build.log
+
+      - name: SHOW ERROR (short)
+        if: failure()
+        run: |
+          echo "===== LAST LINES OF ERROR ====="
+          grep -v " = '" build.log | tail -n 40
 
       - uses: actions/upload-artifact@v4
         with:
